@@ -1,14 +1,15 @@
 { config, inputs, lib, ... }:
 
 let
-  user-configs = map (username: {
-    name = username;
+  user-configs = map (user: {
+    name = user;
     value = ({ inputs, ... }: {
       imports = [
         inputs.flatpaks.homeModules.default
         inputs.prismix.homeModules.default
         inputs.reaper-flake.homeModules.reaper
-        ./${username}
+        inputs.sops-nix.homeManagerModules.sops
+        ./${user}
       ];
 
       options = {
@@ -31,15 +32,22 @@ let
         };
       };
 
-      # This value determines the home Manager release that your
-      # configuration is compatible with. This helps avoid breakage
-      # when a new home Manager release introduces backwards
-      # incompatible changes.
-      #
-      # You can update home Manager without changing this value. See
-      # the home Manager release notes for a list of state version
-      # changes in each release.
-      config.home.stateVersion = "26.05";
+      config = {
+        sops = lib.mkIf (builtins.pathExists ./${user}/secrets.yaml) {
+          age.keyFile = "/home/${user}/.config/sops/age/keys.txt";
+          defaultSopsFile = ./${user}/secrets.yaml;
+        };
+
+        # This value determines the home Manager release that your
+        # configuration is compatible with. This helps avoid breakage
+        # when a new home Manager release introduces backwards
+        # incompatible changes.
+        #
+        # You can update home Manager without changing this value. See
+        # the home Manager release notes for a list of state version
+        # changes in each release.
+        home.stateVersion = "26.05";
+      };
     });
   }) users;
 
