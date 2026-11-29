@@ -6,7 +6,7 @@
   config.programs.firefox.policies = {
     AutofillAddressEnabled = false;
     AutofillCreditCardEnabled = false;
-    AIControls.Default = "blocked";
+    AIControls.Default.Value = "blocked";
     DisableFormHistory = true;
     DisableTelemetry = true;
     ExtensionSettings = {
@@ -14,11 +14,11 @@
         installation_mode = "blocked";
         blocked_install_message = "Please use your NixOS configuration to install extensions.";
       };
-
       "{446900e4-71c2-419f-a6a7-df9c091e268b}".installation_mode = "normal_installed"; # Bitwarden
       "{5ac8c0a3-ce21-4c47-972d-b45e685cca5d}".installation_mode = "normal_installed"; # Twitch chat pronouns
       "firefox@betterttv.net".installation_mode = "normal_installed";
       "plasma-browser-integration@kde.org".installation_mode = "normal_installed";
+      "search@kagi.com".installation_mode = "normal_installed";
       "uBlock0@raymondhill.net".installation_mode = "normal_installed";
     };
 
@@ -70,21 +70,22 @@
       Add = [
         {
           Name = "NoAI DuckDuckGo";
-          URLTemplate = "https://noai.duckduckgo.com/?q={searchTerms}&noai=1";
-          Method = "GET";
-          IconURL = "https://duckduckgo.com/static-assets/favicons/favicon.ico";
-          Alias = "noai";
           Description = "NoAI DuckDuckGo";
+          Alias = "noai";
+          Method = "GET";
+          URLTemplate = "https://noai.duckduckgo.com/?q={searchTerms}&noai=1";
+          IconURL = "https://duckduckgo.com/static-assets/favicons/favicon.ico";
         }
       ];
 
-      Default = "NoAI DuckDuckGo";
+      Default = "Kagi";
       Remove = [
         "Bing"
         "DuckDuckGo"
         "eBay"
         "Google"
         "Perplexity"
+        "Wikipedia (en)"
       ];
     };
 

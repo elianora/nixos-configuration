@@ -1,12 +1,15 @@
 { config, inputs, lib, ... }:
 
 let
-  user-configs = map (username: {
-    name = username;
+  user-configs = map (user: {
+    name = user;
     value = ({ inputs, ... }: {
       imports = [
         inputs.flatpaks.homeModules.default
-        ./${username}
+        inputs.prismix.homeModules.default
+        inputs.reaper-flake.homeModules.reaper
+        inputs.sops-nix.homeManagerModules.sops
+        ./${user}
       ];
 
       options = {
@@ -16,6 +19,12 @@ let
         };
 
         service-user = lib.mkEnableOption "Whether the user is a service user";
+        ssh-authorized-keys = lib.mkOption {
+          default = [];
+          description = "The SSH authorized keys for remote connections to this user";
+          type = with lib.types; listOf str;
+        };
+
         sudoer = lib.mkOption {
           default = true;
           description = "Whether to add the user to the sudoers group";
@@ -23,15 +32,22 @@ let
         };
       };
 
-      # This value determines the home Manager release that your
-      # configuration is compatible with. This helps avoid breakage
-      # when a new home Manager release introduces backwards
-      # incompatible changes.
-      #
-      # You can update home Manager without changing this value. See
-      # the home Manager release notes for a list of state version
-      # changes in each release.
-      config.home.stateVersion = "26.05";
+      config = {
+        sops = lib.mkIf (builtins.pathExists ./${user}/secrets.yaml) {
+          age.keyFile = "/home/${user}/.config/sops/age/keys.txt";
+          defaultSopsFile = ./${user}/secrets.yaml;
+        };
+
+        # This value determines the home Manager release that your
+        # configuration is compatible with. This helps avoid breakage
+        # when a new home Manager release introduces backwards
+        # incompatible changes.
+        #
+        # You can update home Manager without changing this value. See
+        # the home Manager release notes for a list of state version
+        # changes in each release.
+        home.stateVersion = "26.05";
+      };
     });
   }) users;
 
