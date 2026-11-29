@@ -1,6 +1,7 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
+  any-user-has-winbox-enabled = builtins.any (user: config.home-manager.users.${user}.software.networking.winbox.enable) (builtins.attrNames config.home-manager.users);
   winbox-updated = pkgs.callPackage ./build-from-zip.nix {
     pname = "winbox";
     version = "4.5";
@@ -21,21 +22,25 @@ let
   };
 in
 {
-  config.home-manager.sharedModules = [
-    ({ config, lib, ... }: {
-      options.software.networking.winbox.enable = lib.mkEnableOption "Enable WinBox (MikroTik management tool)";
-      config = lib.mkIf config.software.networking.winbox.enable {
-        assertions = [
-          {
-            assertion = config.software.desktop-environments.plasma.enable;
-            message = "A desktop environment is required to enable WinBox";
-          }
-        ];
+  config = {
+    home-manager.sharedModules = [
+      ({ config, lib, ... }: {
+        options.software.networking.winbox.enable = lib.mkEnableOption "Enable WinBox (MikroTik management tool)";
+        config = lib.mkIf config.software.networking.winbox.enable {
+          assertions = [
+            {
+              assertion = config.software.desktop-environments.plasma.enable;
+              message = "A desktop environment is required to enable WinBox";
+            }
+          ];
+        };
+      })
+    ];
 
-        home.packages = [
-          winbox-updated
-        ];
-      };
-    })
-  ];
+    programs.winbox = lib.mkIf any-user-has-winbox-enabled {
+      enable = true;
+      openFirewall = true;
+      package = winbox-updated;
+    };
+  };
 }
