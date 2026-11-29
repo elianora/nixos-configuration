@@ -6,7 +6,9 @@
     ./firefox.nix
     ./halloy.nix
     ./konsole.nix
+    ./minecraft
     ./plasma
+    ./reaper.nix
   ];
 
   config = {
@@ -72,6 +74,12 @@
         powerline.enable = true;
       };
 
+      games = {
+        cockatrice.enable = !osConfig.headless;
+        minecraft.enable = !osConfig.headless;
+        steam.enable = !osConfig.headless;
+      };
+
       messengers = {
         discord.enable = !osConfig.headless;
         halloy.enable = !osConfig.headless;
@@ -80,6 +88,7 @@
       misc.zint.enable = !osConfig.headless;
       multimedia = {
         beets.enable = true;
+        jellybox.enable = !osConfig.headless;
         kdenlive.enable = !osConfig.headless;
         krita.enable = !osConfig.headless;
         vlc.enable = !osConfig.headless;
@@ -94,8 +103,14 @@
       recording-and-streaming = {
         obs-studio.enable = osConfig.recording.has-capture-card && !osConfig.headless;
         open-deck.enable = osConfig.recording.has-stream-deck && !osConfig.headless;
+        reaper.enable = osConfig.audio.has-recording-device && !osConfig.headless;
         tenacity.enable = osConfig.audio.has-recording-device && !osConfig.headless;
       };
     };
+
+    ssh-authorized-keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC3Lh9wdKK2j6kIuq7QQaeY6TKYUGu4nRniaB0S93dah personal@elianorarose.com"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIMydkK5yZgr5Atb/dT67ZlH9DlrWcz9Q6sXXvNXA0a9 elianora@ridley"
+    ];
   };
 }

@@ -121,7 +121,7 @@ in
 
       ## Re-bind consoles
       echo 1 > /sys/class/vtconsole/vtcon0/bind
-      echo 0 > /sys/class/vtconsole/vtcon1/bind
+      # echo 0 > /sys/class/vtconsole/vtcon1/bind
 
       ## Avoid dependency issues
       sleep 5
@@ -147,7 +147,7 @@ in
 
       ## Unbind consoles and framebuffer
       echo 0 > /sys/class/vtconsole/vtcon0/bind
-      echo 0 > /sys/class/vtconsole/vtcon1/bind
+      # echo 0 > /sys/class/vtconsole/vtcon1/bind
 
       ## Avoid dependency issues
       sleep 5
