@@ -7,7 +7,7 @@
     color_align.mode = "horizontal";
     lightness = 0.65;
     mode = "rgb";
-    preset = "lesbian";
+    preset = "bisexual";
     pride_month_disable = true;
   };
 }
