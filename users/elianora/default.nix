@@ -5,6 +5,7 @@
     ./codium.nix
     ./firefox.nix
     ./halloy.nix
+    ./hyfetch.nix
     ./konsole.nix
     ./minecraft
     ./plasma
@@ -32,6 +33,7 @@
         };
 
         gnupg.enable = true;
+        hyfetch.enable = true;
         jq.enable = true;
         nix-utils.enable = true;
         search-utils.enable = true;

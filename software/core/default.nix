@@ -12,6 +12,7 @@
     ./flatpak.nix
     ./git.nix
     ./gnupg.nix
+    ./hyfetch.nix
     ./jq.nix
     ./nix-utils.nix
     ./sbctl.nix
