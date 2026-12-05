@@ -64,7 +64,7 @@
       }
     },
     {
-      "label": "nixos-rebuild: update and switch using flake(s)",
+      "label": "nixos-rebuild: update flake",
       "type": "shell",
       "presentation": {
         "echo": false,
@@ -77,14 +77,7 @@
       "command": "nix",
       "args": [
         "flake",
-        "update",
-        "&&",
-        "pkexec",
-        "nixos-rebuild",
-        "switch",
-        "--flake",
-        "path:${workspaceFolder}",
-        "--show-trace"
+        "update"
       ],
       "group": {
         "kind": "build",
