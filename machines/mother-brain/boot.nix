@@ -6,18 +6,14 @@
 
     # Mandate a minimum of 16GB for the arc minimum and 72GB for the max (the server has 128GB, this optimizes assuming high VM pressure)
     extraModprobeConfig = "options zfs zfs_arc_min=20199768064 zfs_arc_max=77309411328";
-    initrd = {
-      availableKernelModules = [
-        "ahci"
-        "nvme"
-        "sd_mod"
-        "usb_storage"
-        "usbhid"
-        "xhci_pci"
-      ];
-
-      verbose = false;
-    };
+    initrd.availableKernelModules = [
+      "ahci"
+      "nvme"
+      "sd_mod"
+      "usb_storage"
+      "usbhid"
+      "xhci_pci"
+    ];
 
     kernelModules = [
       "kvm-amd"

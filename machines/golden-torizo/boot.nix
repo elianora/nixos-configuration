@@ -7,17 +7,13 @@
       config.hardware.nvidia.package
     ];
 
-    initrd = {
-      availableKernelModules = [
-        "nvme"
-        "rtsx_pci_sdmmc"
-        "sd_mod"
-        "usb_storage"
-        "xhci_pci"
-      ];
-
-      verbose = false;
-    };
+    initrd.availableKernelModules = [
+      "nvme"
+      "rtsx_pci_sdmmc"
+      "sd_mod"
+      "usb_storage"
+      "xhci_pci"
+    ];
 
     kernelModules = [
       "kvm-intel"

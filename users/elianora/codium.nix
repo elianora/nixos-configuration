@@ -45,6 +45,7 @@
       "editor.formatOnSave" = false;
       "editor.formatOnType" = false;
       "editor.guides.indentation" = true;
+      "editor.inlayHints.enabled" = "offUnlessPressed";
       "editor.insertSpaces" = true;
       "editor.minimap.enabled" = true;
       "editor.multiCursorModifier" = "alt";

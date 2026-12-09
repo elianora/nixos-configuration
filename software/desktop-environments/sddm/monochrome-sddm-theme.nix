@@ -2,7 +2,7 @@
 
 {
   options.custom-packages.monochrome-sddm-theme = lib.mkOption {
-    description = "VFIO Scripts for QEMU Hooks";
+    description = "Monochrome SDDM theme";
     type = lib.types.package;
   };
 

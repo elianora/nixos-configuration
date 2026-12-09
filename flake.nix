@@ -3,7 +3,7 @@
 
   inputs = {
     # nixpkgs (https://github.com/NixOS/nixpkgs)
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # CachyOS kernel for NixOS (https://github.com/xddxdd/nix-cachyos-kernel)
     # NOTE: Do not override its nixpkgs input, otherwise there can be mismatch between patches and kernel version
@@ -11,7 +11,7 @@
 
     # Home Manager (https://github.com/nix-community/home-manager)
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

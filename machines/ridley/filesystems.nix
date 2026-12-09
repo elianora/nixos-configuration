@@ -3,7 +3,7 @@
 {
   config.fileSystems = {
     "/" = {
-      device = "/dev/disk/by-uuid/1fd701b8-1f7d-4729-aa95-c0c857bf4a9d";
+      device = "/dev/disk/by-uuid/a18e72d1-47a0-4b91-911a-1da8cb3a80b2";
       fsType = "ext4";
     };
 

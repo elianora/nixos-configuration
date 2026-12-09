@@ -18,7 +18,7 @@
           ];
 
           home.packages = with pkgs; [
-            (jetbrains.rider.overrideAttrs (attrs: {
+            (rider.overrideAttrs (attrs: {
               version = "2026.3.0.2";
               buildNumber = "263.7307.355";
               src = fetchurl {
