@@ -6,4 +6,6 @@ pushd $ROOT_PATH
 nixos-rebuild dry-build --flake ./#golden-torizo --show-trace \
     && nixos-rebuild dry-build --flake ./#mother-brain --show-trace \
     && nixos-rebuild dry-build --flake ./#ridley --show-trace
+RESULT=$?
 popd
+exit $RESULT

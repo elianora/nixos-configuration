@@ -60,6 +60,7 @@
         languages = {
           cpp.enable = true;
           dotnet.enable = true;
+          haskell.enable = true;
           nix.enable = true;
           node.enable = true;
           python.enable = true;

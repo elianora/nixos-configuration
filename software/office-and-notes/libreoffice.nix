@@ -13,7 +13,7 @@
         ];
 
         home.packages = with pkgs; [
-          libreoffice-qt-fresh
+          libreoffice-qt
         ];
       };
     })
