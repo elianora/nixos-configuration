@@ -4,6 +4,7 @@
   imports = [
     ./cpp.nix
     ./dotnet.nix
+    ./haskell.nix
     ./nix.nix
     ./node.nix
     ./python.nix

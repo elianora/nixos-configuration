@@ -1,4 +1,4 @@
-{ config, inputs, lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   any-user-has-caddy-enabled = builtins.any (user: config.home-manager.users.${user}.software.virtualization.containers.caddy.enable) (builtins.attrNames config.home-manager.users);
@@ -76,6 +76,7 @@ let
     owner = podman-user;
   };
 
+  personal-site = pkgs.callPackage ./personal-site.nix {};
   podman-user = lib.findSingle
     (user: config.home-manager.users.${user}.software.virtualization.containers.enable)
     (throw "No podman users were found for rootless podman to run as")
@@ -113,7 +114,7 @@ in
 
       # Clean old site contents to ensure as close to declarative as possible
       rm -rf /srv/www/elianorarose.com/*
-      cp -R ${inputs.personal-site.packages.${pkgs.stdenv.hostPlatform.system}.personal-site}/* /srv/www/elianorarose.com/
+      cp -R ${personal-site}/* /srv/www/elianorarose.com/
 
       # Set namesilo API key
       PORKBUN_API_KEY=$(cat ${config.sops.secrets."porkbun/api-key".path})

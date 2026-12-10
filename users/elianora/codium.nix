@@ -6,6 +6,7 @@
       arrterian.nix-env-selector
       dracula-theme.theme-dracula
       editorconfig.editorconfig
+      haskell.haskell
       jnoortheen.nix-ide
       rust-lang.rust-analyzer
       tamasfe.even-better-toml
