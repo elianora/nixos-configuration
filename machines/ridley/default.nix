@@ -48,9 +48,9 @@
       virtualization = {
         cpu-type = "amd";
         kvm = {
-          enable = true;
+          enable = false;
           vfio-passthrough = {
-            enable = true;
+            enable = false;
             cpu-threads = {
               all = lib.range 0 31;
               emulator = [ 8 24 ];
@@ -85,7 +85,7 @@
             vm-memory = 32768;
           };
 
-          virtual-machines.win11.enable = true;
+          virtual-machines.win11.enable = false;
         };
       };
     };

@@ -17,6 +17,7 @@
   libx11,
   libxcb,
   alsa-lib,
+  sqlite
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -40,6 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     openssl
+    sqlite
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     alsa-lib

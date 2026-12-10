@@ -7,18 +7,14 @@
       config.hardware.nvidia.package
     ];
 
-    initrd = {
-      availableKernelModules = [
-        "ahci"
-        "nvme"
-        "sd_mod"
-        "usb_storage"
-        "usbhid"
-        "xhci_pci"
-      ];
-
-      verbose = false;
-    };
+    initrd.availableKernelModules = [
+      "ahci"
+      "nvme"
+      "sd_mod"
+      "usb_storage"
+      "usbhid"
+      "xhci_pci"
+    ];
 
     kernelModules = [
       "kvm-amd"
@@ -37,6 +33,12 @@
       efi.canTouchEfiVariables = true;
       limine = {
         enable = true;
+        extraEntries = ''
+          /Windows
+            protocol: efi
+            path: uuid(5785f7ef-2d54-4a1b-841d-a1fbbce7f431):/EFI/Microsoft/Boot/bootmgfw.efi
+        '';
+
         maxGenerations = 20;
         resolution = "3440x1440";
         secureBoot.enable = true;

@@ -7,7 +7,6 @@
   };
 
   config = lib.mkIf config.audio.pulse-audio.enable {
-    nixpkgs.config.pulseaudio = true;
     security.rtkit.enable = true;
     services = {
       pulseaudio.enable = false;

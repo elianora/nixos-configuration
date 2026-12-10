@@ -58,9 +58,9 @@ in
         wantedBy = [ "multi-user.target" ];
       };
 
-      user.extraConfig = ''
-        DefaultEnvironment="PATH=/run/current-system/sw/bin:/run/wrappers/bin:${lib.makeBinPath [ pkgs.bash ]}"
-      '';
+      user.settings.Manager = {
+        DefaultEnvironment = "PATH=/run/current-system/sw/bin:/run/wrappers/bin:${lib.makeBinPath [ pkgs.bash ]}";
+      };
     };
 
     virtualisation = lib.mkIf any-user-has-podman-enabled {
