@@ -45,7 +45,6 @@ in
         kalk
         krdc
         krfb
-        plasma-browser-integration
         sddm-kcm
       ];
     };

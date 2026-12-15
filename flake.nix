@@ -33,6 +33,12 @@
       };
     };
 
+    # Elianora Rose's personal site (https://github.com/elianora/personal-site)
+    personal-site = {
+      url = "github:elianora/personal-site";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Prismix Minecraft launcher (https://codeberg.org/OliMoli/prismix)
     prismix = {
       url = "git+https://codeberg.org/OliMoli/prismix?ref=refs/tags/latest";

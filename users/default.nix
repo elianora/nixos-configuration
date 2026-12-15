@@ -3,7 +3,7 @@
 let
   user-configs = map (user: {
     name = user;
-    value = ({ inputs, ... }: {
+    value = ({ inputs, lib, osConfig, ... }: {
       imports = [
         inputs.flatpaks.homeModules.default
         inputs.prismix.homeModules.default
@@ -38,6 +38,11 @@ let
           defaultSopsFile = ./${user}/secrets.yaml;
         };
 
+        nixpkgs = {
+          config = lib.mapAttrs (n: v: lib.mkDefault v) osConfig.nixpkgs.config;
+          overlays = lib.mkOrder 900 osConfig.nixpkgs.overlays;
+        };
+
         # This value determines the home Manager release that your
         # configuration is compatible with. This helps avoid breakage
         # when a new home Manager release introduces backwards
@@ -60,7 +65,7 @@ in
     backupFileExtension = "hm-backup-${toString inputs.self.lastModifiedDate}";
     extraSpecialArgs = { inherit inputs; };
     sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ];
-    useGlobalPkgs = true;
+    useGlobalPkgs = false;
     useUserPackages = true;
     users = builtins.listToAttrs user-configs;
   };
