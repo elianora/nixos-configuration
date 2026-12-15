@@ -15,7 +15,7 @@
     home.file = {
       ".face.icon" = {
         enable = true;
-        source = ../assets/elianora.png;
+        source = ../assets/elianora.jpg;
         target = ".face.icon"; # NOTE: This is a special plasma icon value that sets the profile pic
       };
 
